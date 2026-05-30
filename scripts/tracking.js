@@ -25,11 +25,10 @@ async function renderTrackingPage(){
     const deliveryTime = dayjs(orderedProduct.estimatedDeliveryTime);
     let percentProgress = ((currentTime-orderTime)/(deliveryTime-orderTime))*100;
 
+     if(percentProgress >= 500) localStorage.removeItem('orders');
 
     if(percentProgress < 5) percentProgress = 5;
     if(percentProgress > 100) percentProgress = 100;
-
-    if(percentProgress >= 5) localStorage.removeItem('orders');
 
     const arrivingTimeString = dayjs(orderedProduct.estimatedDeliveryTime).format('dddd, MMMM D');
 
